@@ -1,0 +1,42 @@
+# ==========================================
+# Docker 构建忽略文件
+# ==========================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.whl
+
+# Git
+.git/
+.gitignore
+
+# 环境
+.env
+.venv
+venv/
+env/
+
+# 训练产出（没必要带进镜像）
+outputs/logs/
+outputs/checkpoint-*/
+outputs/eval_tmp/
+outputs/confusion_matrix.png
+outputs/best_model/          # 太大，ONNX 模型更小
+data/raw/ChnSentiCorp_htl_all.csv
+
+# 开发文件
+docs/
+scripts/export_onnx.py
+*.md
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store

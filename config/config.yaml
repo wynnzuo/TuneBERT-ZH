@@ -1,0 +1,50 @@
+# ==========================================
+# 中文情感分析微调 - 配置文件
+# ==========================================
+
+# ---------- 数据配置 ----------
+data:
+  dataset_name: "ChnSentiCorp"              # 数据集名称（从 GitHub 下载）
+  text_column: "text"                     # 文本列名
+  label_column: "label"                   # 标签列名
+  # 也可以使用本地数据:
+  # local_data_path: "data/raw/train.csv"
+
+# ---------- 模型配置 ----------
+model:
+  pretrained_model_name: "hfl/chinese-macbert-base"   # 预训练模型名称
+  num_labels: 2                                 # 分类类别数 (积极/消极)
+  max_seq_length: 128                            # 最大序列长度
+  cache_dir: "data/raw"                          # 模型缓存目录（已缓存则无需管）
+
+# ---------- 训练配置 ----------
+training:
+  output_dir: "outputs"                 # 训练输出目录
+  logging_dir: "outputs/logs"           # 日志目录
+  num_train_epochs: 3                   # 训练轮数
+  per_device_train_batch_size: 32      # 训练 batch size
+  per_device_eval_batch_size: 64       # 评估 batch size
+  learning_rate: 0.00002                # 学习率 (2e-5)
+  warmup_ratio: 0.1                     # 预热比例
+  weight_decay: 0.01                    # 权重衰减
+  logging_steps: 50                     # 日志打印步数
+  eval_steps: 200                       # 评估步数
+  save_steps: 200                       # 保存步数（需为 eval_steps 的整数倍）
+  save_total_limit: 2                   # 最多保存的 checkpoint 数
+  load_best_model_at_end: true          # 训练结束后加载最佳模型
+  metric_for_best_model: "eval_accuracy" # 最佳模型指标
+  greater_is_better: true               # 指标越大越好
+  seed: 42                              # 随机种子
+  fp16: false                           # 是否使用混合精度训练 (GPU 可用时开启)
+
+# ---------- 评估配置 ----------
+evaluation:
+  save_confusion_matrix: true           # 是否保存混淆矩阵图
+  confusion_matrix_path: "outputs/confusion_matrix.png"
+
+# ---------- API 配置 ----------
+api:
+  host: "0.0.0.0"
+  port: 8000
+  model_path: "outputs/best_model"      # 推理时加载的模型路径（自动检测 ONNX > PyTorch）
+  use_onnx: true                        # 优先使用 ONNX 模型（需存在 outputs/best_model_onnx）
